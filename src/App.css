@@ -1,0 +1,755 @@
+/* Global App Styles - Korean Floral Pattern Theme */
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F8F9FA 0%, #FFF5F7 50%, #F0F8F8 100%);
+  position: relative;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(63, 168, 155, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(231, 111, 111, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(245, 181, 197, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #3FA89B 0%, #2D8B80 100%);
+  color: #FFFFFF;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(63, 168, 155, 0.2);
+  border-bottom: 4px solid #E76F6F;
+  position: relative;
+  z-index: 1;
+}
+
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3FA89B 0%, #E76F6F 50%, #F5B5C5 100%);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 4px rgba(74, 64, 99, 0.2);
+}
+
+.subtitle {
+  margin: 0.75rem 0 0 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Ingredient Section */
+.ingredient-section {
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(63, 168, 155, 0.12);
+  margin-bottom: 2rem;
+  border: 3px solid;
+  border-image: linear-gradient(135deg, #3FA89B, #F5B5C5, #E76F6F) 1;
+  border-image-slice: 1;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ingredient-section::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg, #3FA89B, #F5B5C5, #E76F6F);
+  border-radius: 16px;
+  z-index: -1;
+}
+
+.ingredient-section:hover {
+  box-shadow: 0 8px 24px rgba(63, 168, 155, 0.2);
+  transform: translateY(-2px);
+}
+
+.ingredient-section h2 {
+  margin-top: 0;
+  color: #4A4063;
+  font-weight: 700;
+  font-size: 1.5rem;
+  border-bottom: 3px solid #E76F6F;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.ingredient-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #3FA89B;
+}
+
+/* Ingredient Input */
+.ingredient-input-container form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ingredient-input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  background: #FFFFFF;
+  border: 2px solid #F5B5C5;
+  border-radius: 12px;
+  color: #4A4063;
+  transition: all 0.3s ease;
+}
+
+.ingredient-input::placeholder {
+  color: #B8B2C4;
+}
+
+.ingredient-input:hover {
+  border-color: #E76F6F;
+  box-shadow: 0 2px 8px rgba(231, 111, 111, 0.15);
+}
+
+.ingredient-input:focus {
+  outline: none;
+  border-color: #3FA89B;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(63, 168, 155, 0.1);
+}
+
+.add-button {
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3FA89B 0%, #2D8B80 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(63, 168, 155, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.add-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.add-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.add-button:hover {
+  background: linear-gradient(135deg, #4DB8AA 0%, #3A9A8F 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(63, 168, 155, 0.4);
+}
+
+.add-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(63, 168, 155, 0.3);
+}
+
+/* Ingredient List */
+.ingredient-list h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #4A4063;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.ingredient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ingredient-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.4rem;
+  background: linear-gradient(135deg, #F5B5C5 0%, #FFCFE0 100%);
+  color: #4A4063;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid #E76F6F;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(231, 111, 111, 0.2);
+  position: relative;
+}
+
+.ingredient-tag::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #3FA89B;
+  border-radius: 50%;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ingredient-tag:hover {
+  background: linear-gradient(135deg, #FFCFE0 0%, #FFE0EC 100%);
+  border-color: #3FA89B;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 12px rgba(63, 168, 155, 0.3);
+}
+
+.ingredient-tag .remove-button {
+  background: rgba(231, 111, 111, 0.2);
+  border: none;
+  color: #E76F6F;
+  font-size: 1.2rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-weight: 700;
+}
+
+.ingredient-tag .remove-button:hover {
+  color: #FFFFFF;
+  background: #E76F6F;
+  transform: rotate(90deg);
+}
+
+.ingredient-list-empty {
+  text-align: center;
+  padding: 1.5rem;
+  color: #B8B2C4;
+  font-style: italic;
+}
+
+/* Recipe Section */
+.recipe-section {
+  margin-top: 2rem;
+}
+
+.recipe-list h2 {
+  color: #4A4063;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 1.85rem;
+  border-bottom: 4px solid #E76F6F;
+  padding-bottom: 0.75rem;
+  position: relative;
+}
+
+.recipe-list h2::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #3FA89B, #F5B5C5);
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.75rem;
+}
+
+.recipe-list-empty {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(63, 168, 155, 0.15);
+  border: 3px solid #F5B5C5;
+}
+
+.recipe-list-empty h2 {
+  color: #4A4063;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.recipe-list-empty p {
+  color: #8B8595;
+}
+
+/* Recipe Card */
+.recipe-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 6px 18px rgba(63, 168, 155, 0.12);
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  cursor: pointer;
+}
+
+.recipe-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 3px;
+  background: linear-gradient(135deg, #3FA89B, #F5B5C5, #E76F6F);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.recipe-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(63, 168, 155, 0.25);
+}
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.recipe-title h3 {
+  margin: 0;
+  color: #4A4063;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.korean-name {
+  margin: 0.5rem 0 0 0;
+  color: #3FA89B;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.match-badge {
+  padding: 0.6rem 1.2rem;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  border: 2px solid;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.badge-green {
+  background: linear-gradient(135deg, #3FA89B 0%, #2D8B80 100%);
+  color: #FFFFFF;
+  border-color: #3FA89B;
+}
+
+.badge-yellow {
+  background: linear-gradient(135deg, #F5B5C5 0%, #FFCFE0 100%);
+  color: #4A4063;
+  border-color: #E76F6F;
+}
+
+.badge-orange {
+  background: linear-gradient(135deg, #E76F6F 0%, #D65A5A 100%);
+  color: #FFFFFF;
+  border-color: #E76F6F;
+}
+
+.recipe-meta {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  color: #8B8595;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.recipe-ingredients {
+  margin-bottom: 1.25rem;
+}
+
+.recipe-ingredients h4 {
+  margin: 0 0 1rem 0;
+  color: #4A4063;
+  font-weight: 700;
+  font-size: 1rem;
+  border-bottom: 2px solid #F5B5C5;
+  padding-bottom: 0.5rem;
+  position: relative;
+}
+
+.recipe-ingredients h4::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: #3FA89B;
+}
+
+.recipe-ingredients ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recipe-ingredients li {
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.ingredient-icon {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.recipe-ingredients li.matched {
+  color: #3FA89B;
+  font-weight: 600;
+}
+
+.recipe-ingredients li.matched .ingredient-icon {
+  color: #3FA89B;
+}
+
+.recipe-ingredients li.missing {
+  color: #B8B2C4;
+}
+
+.recipe-ingredients li.missing .ingredient-icon {
+  color: #E76F6F;
+}
+
+.recipe-summary {
+  background: linear-gradient(135deg, #FFF5F7 0%, #F0F8F8 100%);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  border-left: 5px solid #3FA89B;
+  box-shadow: 0 2px 8px rgba(63, 168, 155, 0.1);
+}
+
+.recipe-summary p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+  color: #4A4063;
+  font-weight: 500;
+}
+
+.missing-count {
+  color: #E76F6F;
+  font-weight: 600;
+}
+
+.expand-button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #E76F6F 0%, #D65A5A 100%);
+  color: #FFFFFF;
+  border: 2px solid #E76F6F;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(231, 111, 111, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.expand-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.expand-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.expand-button:hover {
+  background: linear-gradient(135deg, #F07F7F 0%, #E76F6F 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(231, 111, 111, 0.4);
+}
+
+.expand-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(231, 111, 111, 0.3);
+}
+
+.recipe-instructions {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid #F5B5C5;
+}
+
+.recipe-instructions h4 {
+  margin: 0 0 1.25rem 0;
+  color: #4A4063;
+  font-weight: 700;
+  font-size: 1.1rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #F5B5C5;
+}
+
+.recipe-instructions h4::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 80px;
+  height: 2px;
+  background: #E76F6F;
+}
+
+.recipe-instructions ol {
+  padding-left: 1.75rem;
+  margin: 0 0 1.25rem 0;
+}
+
+.recipe-instructions li {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: #6B6B7B;
+}
+
+.recipe-instructions li::marker {
+  color: #3FA89B;
+  font-weight: 700;
+}
+
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.recipe-tags .tag {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #FFF5F7 0%, #FFE8EE 100%);
+  color: #4A4063;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 2px solid #F5B5C5;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(245, 181, 197, 0.2);
+}
+/* Responsive Design */
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  .recipe-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .app-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .ingredient-section {
+    padding: 1.5rem;
+  }
+
+  /* Make input and button stack on mobile */
+  .ingredient-input-container form {
+    flex-direction: column;
+  }
+
+  .ingredient-input,
+  .add-button {
+    width: 100%;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .add-button {
+    padding: 1rem;
+  }
+
+  /* Better touch targets for mobile */
+  .ingredient-tag .remove-button {
+    width: 28px;
+    height: 28px;
+    font-size: 1.4rem;
+  }
+
+  /* Single column layout for recipes on mobile */
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-card {
+    padding: 1.25rem;
+  }
+
+  .recipe-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .match-badge {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .recipe-meta {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .expand-button {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  /* Improve readability on mobile */
+  .recipe-instructions li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .ingredient-section,
+  .recipe-card {
+    padding: 1rem;
+  }
+
+  .ingredient-tags {
+    gap: 0.5rem;
+  }
+
+  .ingredient-tag {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .recipe-title h3 {
+    font-size: 1.2rem;
+  }
+
+  .korean-name {
+    font-size: 0.9rem;
+  }
+}
+
+/* Ensure touch-friendly interface */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch device specific styles */
+  .add-button,
+  .expand-button,
+  .ingredient-tag .remove-button {
+    min-height: 44px; /* Apple's recommended touch target size */
+  }
+
+  .ingredient-input {
+    min-height: 44px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+  .app-header {
+    padding: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+}

@@ -141,10 +141,14 @@ function RecipeModal({ recipe, matchScore, onClose }) {
             <ul>
               {recipe.ingredients.map((ing, index) => {
                 const isMatched = matchScore.matchedIngredients.includes(ing.name);
+                const isBasic = matchScore.basicIngredientsMatched && matchScore.basicIngredientsMatched.includes(ing.name);
                 return (
                   <li key={index} className={isMatched ? 'matched' : 'missing'}>
                     <span className="ingredient-icon">{isMatched ? '✓' : '⚠'}</span>
-                    <span className="ing-name">{ing.name}</span>
+                    <span className="ing-name">
+                      {ing.name}
+                      {isBasic && <span className="basic-label-modal">basic</span>}
+                    </span>
                     <span className="ing-amount">{ing.amount}</span>
                   </li>
                 );

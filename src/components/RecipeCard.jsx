@@ -29,10 +29,14 @@ function RecipeCard({ recipe, matchScore, onClick }) {
         <ul>
           {recipe.ingredients.map((ing, index) => {
             const isMatched = matchScore.matchedIngredients.includes(ing.name);
+            const isBasic = matchScore.basicIngredientsMatched && matchScore.basicIngredientsMatched.includes(ing.name);
             return (
               <li key={index} className={isMatched ? 'matched' : 'missing'}>
                 <span className="ingredient-icon">{isMatched ? '✓' : '⚠'}</span>
-                <span>{ing.name} - {ing.amount}</span>
+                <span>
+                  {ing.name} - {ing.amount}
+                  {isBasic && <span className="basic-label">basic</span>}
+                </span>
               </li>
             );
           })}

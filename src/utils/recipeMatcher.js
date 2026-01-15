@@ -4,6 +4,21 @@
  */
 
 /**
+ * Basic ingredients that are assumed to always be available
+ * These are automatically included when matching recipes
+ */
+export const BASIC_INGREDIENTS = [
+  'salt',
+  'sugar',
+  'black pepper',
+  'garlic',
+  'soy sauce',
+  'gochugaru',
+  'vegetable oil',
+  'gochujang'
+];
+
+/**
  * Normalize ingredient name for matching
  * - Convert to lowercase
  * - Remove common suffixes (s, es for plurals)
@@ -64,16 +79,25 @@ export function calculateMatchScore(recipe, userIngredients) {
     return null;
   }
 
+  // Combine user ingredients with basic ingredients
+  const allAvailableIngredients = [...userIngredients, ...BASIC_INGREDIENTS];
+
   let matchedCount = 0;
   const totalRequired = recipe.ingredients.length;
   const matchedIngredients = [];
   const missingIngredients = [];
+  const basicIngredientsMatched = [];
 
   // Check each recipe ingredient
   recipe.ingredients.forEach(recipeIngredient => {
-    if (isIngredientMatched(recipeIngredient, userIngredients)) {
+    if (isIngredientMatched(recipeIngredient, allAvailableIngredients)) {
       matchedCount++;
       matchedIngredients.push(recipeIngredient.name);
+
+      // Track if this was matched by a basic ingredient
+      if (isIngredientMatched(recipeIngredient, BASIC_INGREDIENTS)) {
+        basicIngredientsMatched.push(recipeIngredient.name);
+      }
     } else {
       missingIngredients.push(recipeIngredient.name);
     }
@@ -93,7 +117,8 @@ export function calculateMatchScore(recipe, userIngredients) {
     missingCount,
     score,
     matchedIngredients,
-    missingIngredients
+    missingIngredients,
+    basicIngredientsMatched
   };
 }
 

@@ -424,6 +424,20 @@
   font-size: 0.9rem;
 }
 
+.basic-label-modal {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  background: linear-gradient(135deg, #3FA89B, #2D8B80);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+}
+
 .modal-instructions ol {
   padding-left: 2rem;
   margin: 0;

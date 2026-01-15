@@ -47,8 +47,9 @@ function RecipeModal({ recipe, matchScore, onClose }) {
   // Determine badge class
   const getBadgeClass = (percentage) => {
     if (percentage >= 80) return 'badge-green';
-    if (percentage >= 50) return 'badge-yellow';
-    return 'badge-orange';
+    if (percentage >= 70) return 'badge-yellow';
+    if (percentage >= 50) return 'badge-orange';
+    return 'badge-red';
   };
 
   return (
@@ -131,7 +132,12 @@ function RecipeModal({ recipe, matchScore, onClose }) {
           <div className="modal-ingredients">
             <h3>Ingredients</h3>
             <div className="modal-summary">
-              <p><strong>Matched:</strong> {matchScore.matchedCount} / {matchScore.totalRequired} ingredients</p>
+              <p><strong>Your Ingredients:</strong> {matchScore.userIngredientMatchCount} / {matchScore.totalRequired}</p>
+              {matchScore.basicOnlyMatchCount > 0 && (
+                <p className="basic-count-modal">
+                  <strong>Basic Ingredients:</strong> {matchScore.basicOnlyMatchCount}
+                </p>
+              )}
               {matchScore.missingCount > 0 && (
                 <p className="missing-count">
                   <strong>Missing:</strong> {matchScore.missingCount} ingredient{matchScore.missingCount !== 1 ? 's' : ''}
@@ -140,14 +146,17 @@ function RecipeModal({ recipe, matchScore, onClose }) {
             </div>
             <ul>
               {recipe.ingredients.map((ing, index) => {
-                const isMatched = matchScore.matchedIngredients.includes(ing.name);
-                const isBasic = matchScore.basicIngredientsMatched && matchScore.basicIngredientsMatched.includes(ing.name);
+                const isMatchedByUser = matchScore.userIngredientsMatched && matchScore.userIngredientsMatched.includes(ing.name);
+                const isMatchedByBasic = matchScore.basicIngredientsMatched && matchScore.basicIngredientsMatched.includes(ing.name);
+                const isMatched = isMatchedByUser || isMatchedByBasic;
+
                 return (
-                  <li key={index} className={isMatched ? 'matched' : 'missing'}>
+                  <li key={index} className={`${isMatched ? 'matched' : 'missing'} ${isMatchedByUser ? 'user-match-modal' : ''}`}>
                     <span className="ingredient-icon">{isMatched ? '✓' : '⚠'}</span>
                     <span className="ing-name">
                       {ing.name}
-                      {isBasic && <span className="basic-label-modal">basic</span>}
+                      {isMatchedByUser && <span className="user-label-modal">you have</span>}
+                      {!isMatchedByUser && isMatchedByBasic && <span className="basic-label-modal">basic</span>}
                     </span>
                     <span className="ing-amount">{ing.amount}</span>
                   </li>

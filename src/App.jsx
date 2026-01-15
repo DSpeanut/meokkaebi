@@ -4,6 +4,7 @@ import IngredientInput from './components/IngredientInput';
 import IngredientList from './components/IngredientList';
 import RecipeList from './components/RecipeList';
 import RecipeModal from './components/RecipeModal';
+import RecipeFilter from './components/RecipeFilter';
 import recipesData from './data/recipes.json';
 import { findMatchingRecipes } from './utils/recipeMatcher';
 
@@ -12,16 +13,31 @@ function App() {
   const [filteredRecipes, setFilteredRecipes] = useState([]);
   const [allRecipes] = useState(recipesData.recipes);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [filters, setFilters] = useState({
+    spicy: null, // null = all, true = spicy, false = non-spicy
+    soup: null   // null = all, true = soup, false = non-soup
+  });
 
-  // Filter recipes whenever ingredients change
+  // Filter recipes whenever ingredients or filters change
   useEffect(() => {
     if (selectedIngredients.length > 0) {
-      const matches = findMatchingRecipes(allRecipes, selectedIngredients);
+      let matches = findMatchingRecipes(allRecipes, selectedIngredients);
+
+      // Apply spicy filter
+      if (filters.spicy !== null) {
+        matches = matches.filter(recipe => recipe.isSpicy === filters.spicy);
+      }
+
+      // Apply soup filter
+      if (filters.soup !== null) {
+        matches = matches.filter(recipe => recipe.isSoup === filters.soup);
+      }
+
       setFilteredRecipes(matches);
     } else {
       setFilteredRecipes([]);
     }
-  }, [selectedIngredients, allRecipes]);
+  }, [selectedIngredients, allRecipes, filters]);
 
   const handleAddIngredient = (ingredient) => {
     setSelectedIngredients([...selectedIngredients, ingredient]);
@@ -41,11 +57,18 @@ function App() {
     setSelectedRecipe(null);
   };
 
+  const handleFilterChange = (filterType, value) => {
+    setFilters(prev => ({
+      ...prev,
+      [filterType]: value
+    }));
+  };
+
   return (
     <div className="app">
       <header className="app-header">
-        <h1>What to Eat</h1>
-        <p className="subtitle">Korean Recipe Finder</p>
+        <h1>먹깨비</h1>
+        <p className="subtitle">Meokkaebi - Korean Recipe Finder</p>
       </header>
 
       <div className="container">
@@ -60,6 +83,12 @@ function App() {
             onRemoveIngredient={handleRemoveIngredient}
           />
         </section>
+
+        {selectedIngredients.length > 0 && (
+          <section className="filter-section">
+            <RecipeFilter filters={filters} onFilterChange={handleFilterChange} />
+          </section>
+        )}
 
         <section className="recipe-section">
           <RecipeList

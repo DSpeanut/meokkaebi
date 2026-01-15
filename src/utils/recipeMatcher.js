@@ -83,19 +83,30 @@ export function calculateMatchScore(recipe, userIngredients) {
   const allAvailableIngredients = [...userIngredients, ...BASIC_INGREDIENTS];
 
   let matchedCount = 0;
+  let userIngredientMatchCount = 0;
+  let basicOnlyMatchCount = 0;
   const totalRequired = recipe.ingredients.length;
   const matchedIngredients = [];
   const missingIngredients = [];
   const basicIngredientsMatched = [];
+  const userIngredientsMatched = [];
 
   // Check each recipe ingredient
   recipe.ingredients.forEach(recipeIngredient => {
-    if (isIngredientMatched(recipeIngredient, allAvailableIngredients)) {
+    const matchedByUser = isIngredientMatched(recipeIngredient, userIngredients);
+    const matchedByBasic = isIngredientMatched(recipeIngredient, BASIC_INGREDIENTS);
+
+    if (matchedByUser || matchedByBasic) {
       matchedCount++;
       matchedIngredients.push(recipeIngredient.name);
 
-      // Track if this was matched by a basic ingredient
-      if (isIngredientMatched(recipeIngredient, BASIC_INGREDIENTS)) {
+      if (matchedByUser) {
+        // Matched by user-selected ingredient (higher priority)
+        userIngredientMatchCount++;
+        userIngredientsMatched.push(recipeIngredient.name);
+      } else if (matchedByBasic) {
+        // Matched only by basic ingredient (lower priority)
+        basicOnlyMatchCount++;
         basicIngredientsMatched.push(recipeIngredient.name);
       }
     } else {
@@ -106,9 +117,16 @@ export function calculateMatchScore(recipe, userIngredients) {
   const matchPercentage = Math.round((matchedCount / totalRequired) * 100);
   const missingCount = totalRequired - matchedCount;
 
-  // Calculate weighted score
-  // Favor high match percentage and penalize missing ingredients
-  const score = matchPercentage - (missingCount * 5);
+  // Calculate weighted score with improved prioritization
+  // User-selected ingredient matches are worth more than basic ingredient matches
+  const userMatchWeight = 10; // Points per user ingredient match
+  const basicMatchWeight = 2;  // Points per basic ingredient match
+  const missingPenalty = 5;    // Penalty per missing ingredient
+
+  const score =
+    (userIngredientMatchCount * userMatchWeight) +
+    (basicOnlyMatchCount * basicMatchWeight) -
+    (missingCount * missingPenalty);
 
   return {
     matchedCount,
@@ -118,7 +136,10 @@ export function calculateMatchScore(recipe, userIngredients) {
     score,
     matchedIngredients,
     missingIngredients,
-    basicIngredientsMatched
+    basicIngredientsMatched,
+    userIngredientsMatched,
+    userIngredientMatchCount,
+    basicOnlyMatchCount
   };
 }
 
@@ -146,15 +167,24 @@ export function findMatchingRecipes(allRecipes, userIngredients, minMatchPercent
   });
 
   // Sort by score (highest first)
-  // Secondary sort: by match percentage
-  // Tertiary sort: by total time (faster first)
+  // Primary: weighted score (prioritizes user ingredient matches)
+  // Secondary: user ingredient match count
+  // Tertiary: match percentage
+  // Quaternary: total time (faster first)
   recipesWithScores.sort((a, b) => {
+    // Primary: weighted score
     if (b.matchScore.score !== a.matchScore.score) {
       return b.matchScore.score - a.matchScore.score;
     }
+    // Secondary: user ingredient matches
+    if (b.matchScore.userIngredientMatchCount !== a.matchScore.userIngredientMatchCount) {
+      return b.matchScore.userIngredientMatchCount - a.matchScore.userIngredientMatchCount;
+    }
+    // Tertiary: match percentage
     if (b.matchScore.matchPercentage !== a.matchScore.matchPercentage) {
       return b.matchScore.matchPercentage - a.matchScore.matchPercentage;
     }
+    // Quaternary: cooking time
     return a.totalTime - b.totalTime;
   });
 

@@ -57,7 +57,9 @@
         "Push rice to the side and fry eggs sunny-side up",
         "Garnish with chopped green onions and serve"
       ],
-      "tags": ["quick", "comfort food", "lunch", "dinner"]
+      "tags": ["quick", "comfort food", "lunch", "dinner"],
+      "isSpicy": true,
+      "isSoup": false
     },
     {
       "id": 2,
@@ -132,7 +134,9 @@
         "Arrange rice in bowls, top with vegetables, beef, and fried egg",
         "Serve with gochujang on the side"
       ],
-      "tags": ["healthy", "colorful", "lunch", "dinner"]
+      "tags": ["healthy", "colorful", "lunch", "dinner"],
+      "isSpicy": true,
+      "isSoup": false
     },
     {
       "id": 3,
@@ -202,7 +206,9 @@
         "Garnish with green onions and sesame seeds",
         "Serve with rice and lettuce wraps"
       ],
-      "tags": ["bbq", "marinated", "dinner", "popular"]
+      "tags": ["bbq", "marinated", "dinner", "popular"],
+      "isSpicy": false,
+      "isSoup": false
     },
     {
       "id": 4,
@@ -278,7 +284,9 @@
         "Add remaining soy sauce, sugar, and sesame oil",
         "Mix everything together and serve warm or at room temperature"
       ],
-      "tags": ["noodles", "festive", "party food", "dinner"]
+      "tags": ["noodles", "festive", "party food", "dinner"],
+      "isSpicy": false,
+      "isSoup": false
     },
     {
       "id": 5,
@@ -341,7 +349,9 @@
         "Add chopped green onions",
         "Serve hot"
       ],
-      "tags": ["spicy", "street food", "snack", "comfort food"]
+      "tags": ["spicy", "street food", "snack", "comfort food"],
+      "isSpicy": true,
+      "isSoup": false
     },
     {
       "id": 6,
@@ -410,7 +420,9 @@
         "Add tofu cubes and sliced onion, cook for 5 more minutes",
         "Garnish with green onions and serve with rice"
       ],
-      "tags": ["stew", "spicy", "comfort food", "dinner"]
+      "tags": ["stew", "spicy", "comfort food", "dinner"],
+      "isSpicy": true,
+      "isSoup": true
     },
     {
       "id": 7,
@@ -480,7 +492,9 @@
         "Crack an egg on top and simmer for 2-3 minutes",
         "Garnish with green onions and serve bubbling hot"
       ],
-      "tags": ["stew", "spicy", "comfort food", "quick"]
+      "tags": ["stew", "spicy", "comfort food", "quick"],
+      "isSpicy": true,
+      "isSoup": true
     },
     {
       "id": 8,
@@ -546,7 +560,9 @@
         "Make dipping sauce: mix soy sauce, vinegar, and gochugaru",
         "Cut into pieces and serve with dipping sauce"
       ],
-      "tags": ["pancake", "appetizer", "snack", "rainy day"]
+      "tags": ["pancake", "appetizer", "snack", "rainy day"],
+      "isSpicy": false,
+      "isSoup": false
     },
     {
       "id": 9,
@@ -622,7 +638,9 @@
         "Roll tightly using the mat",
         "Brush with sesame oil, slice into bite-sized pieces"
       ],
-      "tags": ["lunch", "picnic", "portable", "healthy"]
+      "tags": ["lunch", "picnic", "portable", "healthy"],
+      "isSpicy": false,
+      "isSoup": false
     },
     {
       "id": 10,
@@ -692,7 +710,9 @@
         "Add tofu and green onions, simmer for 3 minutes",
         "Serve hot with rice"
       ],
-      "tags": ["stew", "traditional", "healthy", "comfort food"]
+      "tags": ["stew", "traditional", "healthy", "comfort food"],
+      "isSpicy": false,
+      "isSoup": true
     }
   ]
 }

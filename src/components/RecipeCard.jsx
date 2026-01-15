@@ -2,8 +2,9 @@ function RecipeCard({ recipe, matchScore, onClick }) {
   // Determine badge color based on match percentage
   const getBadgeClass = (percentage) => {
     if (percentage >= 80) return 'badge-green';
-    if (percentage >= 50) return 'badge-yellow';
-    return 'badge-orange';
+    if (percentage >= 70) return 'badge-yellow';
+    if (percentage >= 50) return 'badge-orange';
+    return 'badge-red';
   };
 
   return (
@@ -28,14 +29,17 @@ function RecipeCard({ recipe, matchScore, onClick }) {
         <h4>Ingredients:</h4>
         <ul>
           {recipe.ingredients.map((ing, index) => {
-            const isMatched = matchScore.matchedIngredients.includes(ing.name);
-            const isBasic = matchScore.basicIngredientsMatched && matchScore.basicIngredientsMatched.includes(ing.name);
+            const isMatchedByUser = matchScore.userIngredientsMatched && matchScore.userIngredientsMatched.includes(ing.name);
+            const isMatchedByBasic = matchScore.basicIngredientsMatched && matchScore.basicIngredientsMatched.includes(ing.name);
+            const isMatched = isMatchedByUser || isMatchedByBasic;
+
             return (
-              <li key={index} className={isMatched ? 'matched' : 'missing'}>
+              <li key={index} className={`${isMatched ? 'matched' : 'missing'} ${isMatchedByUser ? 'user-match' : ''}`}>
                 <span className="ingredient-icon">{isMatched ? '✓' : '⚠'}</span>
                 <span>
                   {ing.name} - {ing.amount}
-                  {isBasic && <span className="basic-label">basic</span>}
+                  {isMatchedByUser && <span className="user-label">you have</span>}
+                  {!isMatchedByUser && isMatchedByBasic && <span className="basic-label">basic</span>}
                 </span>
               </li>
             );
@@ -45,11 +49,16 @@ function RecipeCard({ recipe, matchScore, onClick }) {
 
       <div className="recipe-summary">
         <p>
-          <strong>Matched:</strong> {matchScore.matchedCount} / {matchScore.totalRequired} ingredients
+          <strong>Your Ingredients:</strong> {matchScore.userIngredientMatchCount} / {matchScore.totalRequired}
         </p>
+        {matchScore.basicOnlyMatchCount > 0 && (
+          <p className="basic-count">
+            <strong>Basic Ingredients:</strong> {matchScore.basicOnlyMatchCount}
+          </p>
+        )}
         {matchScore.missingCount > 0 && (
           <p className="missing-count">
-            <strong>Missing:</strong> {matchScore.missingCount} ingredient{matchScore.missingCount !== 1 ? 's' : ''}
+            <strong>Missing:</strong> {matchScore.missingCount}
           </p>
         )}
       </div>

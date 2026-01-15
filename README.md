@@ -1,6 +1,8 @@
-# What to Eat - Korean Recipe Finder
+# 먹깨비 (Meokkaebi) - Korean Recipe Finder
 
 A React web app that suggests Korean recipes based on the ingredients you have. Features ingredient matching, recipe details, and integrated YouTube video tutorials.
+
+**Meokkaebi (먹깨비)** - A playful Korean word combining "먹다" (to eat) + "깨비" (goblin/spirit), meaning "eating goblin" or someone who loves to eat!
 
 ## Features
 
